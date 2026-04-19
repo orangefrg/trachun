@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Invoice Verification - TaxCore</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/lib/animate.css/animate.min.css" />
+    <link rel="stylesheet" href="/lib/bootstrap-datetimepicker/css/tempus-dominus.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/custom.css" />
+          
+    <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/themes/default/custom.css" />
+    
+    <link rel="stylesheet" href="/lib/toastr.js/toastr.min.css" />
+
+    <style>
+        .form-group {
+            display: grid;
+        }
+
+        .col-form-label {
+            font-weight: bold;
+        }
+    </style>
+
+    
+    <script src="/lib/jquery/jquery.min.js"></script>
+    <script src="/lib/popper.js/umd/popper.min.js"></script>
+    <script src="/lib/jqueryui/jquery-ui.min.js"></script>
+    <script src="/lib/jquery.mask/jquery.mask.min.js"></script>
+    <script src="/lib/twitter-bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/lib/jquery-validate/jquery.validate.min.js"></script>
+    <script src="/js/knockout-3.5.1.js"></script>
+    <script src="/js/invoice-verify.js"></script>
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.InvoiceNumber('W36AXTQX-W36AXTQX-62451');
+            viewModel.Token('ce1f5d17-fa9d-4718-8f2a-c88d8f55cddc');
+
+viewModel.IsNormalOrAdvance(true); viewModel.IsNormalSale(true); 
+                });
+
+    </script>
+
+    <script type="text/javascript">
+        var rootPath = 'https://suf.purs.gov.rs';
+        var lang = 'en-US';
+        var dateTimePickerFormat = 'm/d/yyyy HH:ii P';
+        var showMeridianTime = true;
+    </script>
+</head>
+<body class="body-content">
+    <div class="container">
+        <div class="m-t-md">
+            <div class="mr-1 ml-1 justify-content-between d-flex">
+                <a href="/" class="navbar-brand font-bold" style="background-color:inherit;color:black;padding-right: 5px;margin-right: 5px;display: flex;align-items: center;">
+                    <img src="/images/logo.png" width="40"> <span style="padding-left: 14px;">  Invoice Verification </span>
+                </a>
+                <ul class="nav navbar-nav ml-auto">
+                    <li class="nav-item dropdown">
+                        <a id="languagesSelect" href="#" class="nav-link dropdown-toggle pb-1 pt-3" data-bs-toggle="dropdown"><img src="/images/Flags/en-US.png" alt="English (United States)" width="16" /></a>
+                        <div class="dropdown-menu dropdown-menu-right">
+                                <a href="/Home/ChangeLanguage/en-US" class="dropdown-item font-bold"><img src="/images/Flags/en-US.png" alt="English (United States)" width="16" /> English (United States)</a>
+                                <a href="/Home/ChangeLanguage/sr-Cyrl-RS" class="dropdown-item "><img src="/images/Flags/sr-Cyrl-RS.png" alt="&#x441;&#x440;&#x43F;&#x441;&#x43A;&#x438; (&#x45B;&#x438;&#x440;&#x438;&#x43B;&#x438;&#x446;&#x430;, &#x421;&#x440;&#x431;&#x438;&#x458;&#x430;)" width="16" /> &#x421;&#x440;&#x43F;&#x441;&#x43A;&#x438; (&#x45B;&#x438;&#x440;&#x438;&#x43B;&#x438;&#x446;&#x430;, &#x421;&#x440;&#x431;&#x438;&#x458;&#x430;)</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <hr />
+            
+<form action="/v" method="post">    <div class="row">
+        <div class="col-lg-12  text-center">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <i class="glyphicon glyphicon-info-sign"></i>
+                    Invoice Status
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                                <label class="h2" for="invoiceStatusLabel" id="invoiceStatusLabel" style="margin-top:10px">Invoice is verified</label>
+                            <br /> <img src="/images/Verification/Valid.png" width="100" height="100" />
+
+
+                        </div>
+                        <div class="col-md-12">
+
+                                    <span style="padding: 10px 0px">
+                                        <text>
+                                            <b>
+                                                Please match totals on this page with your receipt. In case of inaccuracy, <a target="_blank" href='/CustomerReport/W36AXTQX-W36AXTQX-62451'>report it to the tax authority.</a>                                            </b>
+                                        </text>
+                                    </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6 col-md-6 text-center">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="glyphicon glyphicon-arrow-right"></i>
+                    Invoice Request
+                </div>
+                <div class="panel-body">
+                        <div class="form-group">
+                            <label class="col-form-label">TIN</label>
+                            <div class="col-md-12">
+                                <span id="tinLabel">
+                                    106884584
+                                    <span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-form-label">Location Name</label>
+                            <div class="col-md-12">
+                                <span id="shopFullNameLabel">1228831-Prodavnica br. 0156</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">Address</label>
+                            <div class="col-md-12">
+                                <span id="addressLabel">&#x411;&#x423;&#x41B;&#x415;&#x412;&#x410;&#x420; &#x414;&#x415;&#x421;&#x41F;&#x41E;&#x422;&#x410; &#x421;&#x422;&#x415;&#x424;&#x410;&#x41D;&#x410; 99   </span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">City</label>
+                            <div class="col-md-12">
+                                <span id="cityLabel">&#x411;&#x415;&#x41E;&#x413;&#x420;&#x410;&#x414; (&#x41F;&#x410;&#x41B;&#x418;&#x41B;&#x423;&#x41B;&#x410;)</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">Administrative Unit</label>
+                            <div class="col-md-12">
+                                <span id="administrativeUnitLabel">&#x411;&#x435;&#x43E;&#x433;&#x440;&#x430;&#x434;-&#x41F;&#x430;&#x43B;&#x438;&#x43B;&#x443;&#x43B;&#x430;</span>
+                            </div>
+                        </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Buyer&#x27;s TIN</label>
+                        <div class="col-md-12">
+                            <span id="buyerIdLabel">
+                                
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Requested By</label>
+                        <div class="col-md-12">
+                            <span id="requestedByLabel">
+                                W36AXTQX
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label" for="">Type</label>
+                        <div class="col-md-12">
+                            <span id="invoiceTypeId">Normal</span>
+                            <span id="transactionTypeId">Sale</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6 text-center">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="glyphicon glyphicon-arrow-left"></i>
+                    Invoice Result
+                </div>
+                <div class="panel-body">
+
+                    <div class="form-group">
+                        <label class="col-form-label">Total Amount</label>
+                        <div class="col-md-12">
+                            <span id="totalAmountLabel">
+                                3,445.25
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Transaction Type Counter</label>
+                        <div class="col-md-12">
+                            <span id="transactionTypeCounterLabel">
+                                61227
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Total Counter</label>
+                        <div class="col-md-12">
+                            <span id="totalCounterLabel">
+                                62451
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Invoice Counter Extension</label>
+                        <div class="col-md-12">
+                            <span id="invoiceCounterExtensionLabel">
+                                &#x41F;&#x41F;
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Requested By - Signed By - Counter</label>
+                        <div class="col-md-12">
+                            <span id="invoiceNumberLabel">
+                                W36AXTQX-W36AXTQX-62451
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">Signed By</label>
+                        <div class="col-md-12">
+                            <span id="signedByLabel">
+                                W36AXTQX
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-form-label">SDC Time (server time zone)</label>
+                        <div class="col-md-12">
+                            <span id="sdcDateTimeLabel">
+                                4/1/2026 9:19:24 PM
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+        <div class="row">
+            <div class="col-lg-12 text-center centered">
+                <div class="panel panel-info">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">
+                            <a data-bs-toggle="collapse" href="#collapse-specs" class="collapsed" aria-expanded="false"><i class="glyphicon glyphicon-align-justify"></i> Invoice specification</a>
+                        </h5>
+                    </div>
+                    <div id="collapse-specs" class="panel-collapse in collapse">
+                        <div class="panel-body">
+                            <div class="table-responsive m-t">
+                                <table class="table invoice-table" aria-label="Invoice specification" data-bind="visible: !LoadingSpecifications()">
+                                    <thead>
+                                        <tr>
+                                            <th style="min-height: 200px;">Name</th>
+                                            <th>Quantity</th>
+                                            <th>Gross Unit Price</th>
+                                            <th>Total Price</th>
+                                            <th>Net Price</th>
+                                            <th>Tax Amount</th>
+                                            <th>Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tbody data-bind="foreach: Specifications">
+                                        <tr>
+                                            <td>
+                                                <strong data-bind="text: Name"></strong>
+                                            </td>
+                                            <td data-bind="decimalAsText: Quantity"></td>
+                                            <td data-bind="decimalAsText: UnitPrice"></td>
+                                            <td data-bind="decimalAsText: Total"></td>
+                                            <td data-bind="decimalAsText: TaxBaseAmount"></td>
+                                            <td data-bind="decimalAsText: VatAmount"></td>
+                                            <td data-bind="text: Label"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div data-bind="visible: LoadingSpecifications" class="sk-spinner sk-spinner-wave">
+                                    <div class="sk-rect1"></div>
+                                    <div class="sk-rect2"></div>
+                                    <div class="sk-rect3"></div>
+                                    <div class="sk-rect4"></div>
+                                    <div class="sk-rect5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    <div class="row">
+        <div class="col-lg-12 text-center centered">
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <a data-bs-toggle="collapse" href="#collapse3"><i class="glyphicon glyphicon-list-alt"></i> Journal</a>
+                    </h4>
+                </div>
+                <div id="collapse3" class="panel-collapse collapse">
+                    <div class="panel-body">
+                            <pre style="font-family:monospace">============ ФИСКАЛНИ РАЧУН ============
+               106884584                
+             LIDL SRBIJA KD             
+      1228831-Prodavnica br. 0156       
+     БУЛЕВАР ДЕСПОТА СТЕФАНА 99         
+            Београд-Палилула            
+Касир:                                86
+ЕСИР број:               625/12.08.09.60
+-------------ПРОМЕТ ПРОДАЈА-------------
+Артикли
+========================================
+Назив   Цена         Кол.         Укупно
+Sal. Vit-Fit op./KOM/7002750 (Е)        
+       113,49          1          113,49
+Pileće grudi sa kožom/KG/0227775 (Е)    
+       469,99      0,582          273,53
+Pileće grudi sa kožom/KG/0227775 (Е)    
+       469,99      0,566          266,01
+Žil. sal. oprana/KOM/7004382 (Е)        
+       137,49          1          137,49
+Čeri Daterino, 250g/KOM/0082410 (Е)     
+       199,99          1          199,99
+Ementaler sir nareza/KOM/0224854 (Ђ)    
+       213,99          1          213,99
+Norveški losos/KOM/7001382 (Ђ)          
+       499,99          1          499,99
+Fizalis, 100g/KOM/0080735 (Е)           
+       139,99          1          139,99
+Kornet Vanila/KOM/0221534 (Ђ)           
+        42,49          1           42,49
+Kornet Vanila/KOM/0221534 (Ђ)           
+        42,49          1           42,49
+Klementine/KG/0080085 (Е)               
+       179,99      1,082          194,75
+Imlek protein jag. šejk/KOM/7140777 (Е) 
+       169,99          1          169,99
+Baby spanać opran/KOM/9004107 (Е)       
+       135,99          1          135,99
+Orbit Spearmint/KOM/0191147 (Ђ)         
+        73,49          1           73,49
+Orbit Spearmint/KOM/0191147 (Ђ)         
+        73,49          1           73,49
+Jabuka crv.delišes dom./0080254 (Е)     
+        99,99      0,186           18,60
+Dezert sa rikota lešnik/KOM/0221504 (Ђ) 
+       219,99          1          219,99
+Pro.čok.bela čok.&amp;malina/KOM/0208380 (Ђ)
+       169,99          1          169,99
+Prot.čok. kiki.i karamel/KOM/0208380 (Ђ)
+       169,99          1          169,99
+Prot. čokola. keks&amp;krem/KOM/0208380 (Ђ) 
+       169,99          1          169,99
+Kruska Abata Fetel rinfuz/0081290 (Е)   
+       359,99      0,332          119,52
+----------------------------------------
+Укупан износ:                   3.445,25
+Платна картица:                 3.445,25
+========================================
+Ознака       Име      Стопа        Порез
+Е           П-ПДВ   10,00%        160,85
+Ђ           О-ПДВ   20,00%        279,32
+----------------------------------------
+Укупан износ пореза:              440,17
+========================================
+ПФР време:          01.04.2026. 21:19:24
+ПФР број рачуна: W36AXTQX-W36AXTQX-62451
+Бројач рачуна:             61227/62451ПП
+========================================<br/><img src=data:image/gif;base64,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 width='250' height='250'/>
+======== КРАЈ ФИСКАЛНОГ РАЧУНА =========</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="row">
+            <div class="col-lg-12 text-center centered">
+                <button type="button" class="btn btn-success mb-1" onclick="OnPrintClicked();">Print preview</button>
+                <div style="display: none">
+                    
+<div id="PrintInvoice" class="panel-body" style="margin:0;">
+    <div style="margin:0;">
+        <div style="width:100%;overflow:hidden" class="row">
+            <div style="width:45%;float:left;">
+                <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>TIN:</strong>&nbsp;<span class="badge" style="background-color: #fff;">106884584</span></p>
+                <hr />
+                    <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>Company:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;">LIDL SRBIJA KD</span></p>
+                    <hr />
+                    <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>Store:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;">Prodavnica br. 0156</span></p>
+                    <hr />
+                    <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>Address:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;">&#x411;&#x423;&#x41B;&#x415;&#x412;&#x410;&#x420; &#x414;&#x415;&#x421;&#x41F;&#x41E;&#x422;&#x410; &#x421;&#x422;&#x415;&#x424;&#x410;&#x41D;&#x410; 99   </span></p>
+                    <hr />
+                    <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>District:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;">&#x411;&#x435;&#x43E;&#x433;&#x440;&#x430;&#x434;-&#x41F;&#x430;&#x43B;&#x438;&#x43B;&#x443;&#x43B;&#x430;</span></p>
+                    <hr />
+                <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>Cashier TIN:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;">86</span></p>
+                <hr />
+                <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>Buyer&#x27;s TIN:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;"></span></p>
+                <hr />
+                <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>Buyer&#x27;s Cost Center:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;"></span></p>
+                <hr />
+                <p style="border: none; text-align:left;margin:0px;padding:0px;"><strong>POS Number:</strong>&nbsp;<span class="badge" style="background-color: #fff;white-space: pre-wrap;line-height: 1.3; line-break: anywhere;">625/12.08.09.60</span></p>
+                <hr />
+                <p style="border: none; text-align:left;margin:0px;padding:0px;">
+                    <strong>POS Time:</strong>&nbsp;
+                </p>
+                <hr />
+            </div>
+            <div style="width:54%;float:right; align-content:flex-end;">
+                <div>
+                    <div style="width:100%;display: inline-block;">
+                        <div style="width:55%;float:left;text-align:left;">
+                            <br />
+                            <strong style="margin-bottom:0px;">
+                                Invoice No:
+                            </strong>
+                                <h4 style="margin-top:0px;">W36AXTQX-W36AXTQX-62451</h4>
+
+                                <h4>FISCAL INVOICE</h4>
+                        </div>
+                        <div style="width:45%;float:right">
+                            <br /><img class='QR_img' alt='' src=data:image/gif;base64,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 width='169' height='169' />
+                        </div>
+                    </div>
+                    <div style="width:100%;display: inline-block;">
+                        <hr />
+                        <table>
+                            <tbody>
+                                <tr>
+                                        <td><strong>Total Purchase:</strong></td>
+                                    <td style="padding-left: 20px;">3,445.25</td>
+                                </tr>
+                                 <tr data-bind="if: Specifications().length > 0">
+                                       <td><strong>Total Tax:</strong></td>
+                                       <td style="padding-left:20px;" data-bind="decimalAsText: TotalTax"></td>
+                                 </tr>
+                                    <tr>
+                                        <td><strong>Payment Method:</strong></td>
+                                        <td style="padding-left: 20px;">
+
+                                                <span>Card</span>
+                                        </td>
+                                    </tr>
+                                <tr>
+                                    <td><strong>Invoice Type:</strong></td>
+                                    <td style="padding-left:20px;">Normal Sale</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Secure Element Time:</strong></td>
+                                    <td style="padding-left:20px;">4/1/2026 9:19:24 PM</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Invoice Counter:</strong></td>
+                                    <td style="padding-left:20px;">61227/62451&#x41F;&#x41F;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <br />
+
+            <div style="width:100%;margin-top: 30px" data-bind="if: Specifications().length > 0">
+
+                <h3 style="text-align:left;padding-bottom:0;margin-bottom:0;">Invoice specification</h3>
+                <hr style="margin-top:0;padding-top:0;" />
+                <table style="width:100%;padding:0;">
+                    <thead style="font-size: 14px;">
+                        <tr>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:left;">Name</th>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:right;">Quantity</th>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:right;">Gross Unit Price</th>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:right;">Total Price</th>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:right;">Net Price</th>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:right;">Tax Amount</th>
+                            <th scope="col" style="border-bottom:solid DarkGray 1px;text-align:right;">Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody style="font-size: 12px;" data-bind="foreach: Specifications">
+                        <tr>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: left;" data-bind="text: Name"></td>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: right;" data-bind="decimalAsText: Quantity"></td>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: right;" data-bind="decimalAsText: UnitPrice"></td>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: right;" data-bind="decimalAsText: Total"></td>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: right;" data-bind="decimalAsText: TaxBaseAmount"></td>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: right;" data-bind="decimalAsText: VatAmount"></td>
+                            <td style="border-bottom: solid DarkGray 1px; text-align: right;" data-bind="text: Label"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+    </div>
+</div>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 text-center centered">
+                <a target="_blank" href='/CustomerReport/W36AXTQX-W36AXTQX-62451' class="btn btn-danger">       <i class="glyphicon glyphicon-flag"></i> Report this invoice</a>
+            </div>
+        </div>
+<input name="" type="hidden" value="" /></form>
+
+
+            <hr />
+            <footer>
+                <p class="text-center"><strong>Copyright</strong> <a href="https://www.dti.rs">Data Tech International</a> &copy; 2012-2026 |  Version : 3.5.29.0</p>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

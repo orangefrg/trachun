@@ -1,0 +1,23 @@
+{
+  "name": "trachun",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @trachun/web",
+    "build": "npm run build -w @trachun/web",
+    "lint": "npm run lint -w @trachun/web",
+    "ddb:create-tables": "node scripts/create-ddb-tables.mjs",
+    "bot:dev": "npm run dev -w @trachun/telegram-bot",
+    "test": "npm run test -w @trachun/web",
+    "compose:up": "docker compose up -d dynamodb-local qr-reader"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.758.0"
+  }
+}

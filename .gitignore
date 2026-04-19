@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+.turbo
+.env
+.env.local
+*.pem
+coverage
+.DS_Store
+__pycache__
+*.pyc
+.venv
+python/.venv
+playwright-report
+test-results

@@ -1,0 +1,27 @@
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    ports:
+      - "8000:8000"
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+
+  qr-reader:
+    build:
+      context: ./services/qr-reader
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      QR_SERVICE_SECRET: ${QR_SERVICE_SECRET:-change-me-shared-secret}
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      - dynamodb-local
+      - qr-reader
